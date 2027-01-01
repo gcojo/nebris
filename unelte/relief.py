@@ -73,7 +73,7 @@ def umbra(hm,pos,L,cut,cx,cz,cr):
     return s
 def cauta(a,p):
     n=a.shape[0];u=np.clip((p[...,0]-X0)/(X1-X0)*(n-1),0,n-1).astype(int);v=np.clip((p[...,2]-Z0)/(Z1-Z0)*(n-1),0,n-1).astype(int);return a[v,u]
-def deseneaza(W,H,nume,cam,pit,fov,cut,C,ss=2,strat=.026,q=80,gata=False,kd=.16):
+def deseneaza(W,H,nume,cam,pit,fov,cut,C,ss=2,strat=.026,q=80,gata=False,kd=.16,date=None):
     global P
     hm=relief(SEED).astype(np.float32); w,h=W*ss,H*ss; foc=(w if W>H else h*.62)/2/np.tan(np.radians(fov/2))
     cam=np.array(cam,float);pos=raze(hm,w,h,cam,np.radians(pit),foc,cut,*C[:3])
@@ -137,11 +137,14 @@ def deseneaza(W,H,nume,cam,pit,fov,cut,C,ss=2,strat=.026,q=80,gata=False,kd=.16)
     im=im if gata else duza(im,U,S,kd)
     im=im.convert('RGB').resize((W,H),Image.LANCZOS)
     a=np.asarray(im).astype(float); a+=np.random.default_rng(1).normal(0,1.3,a.shape[:2])[...,None]
-    im=Image.fromarray(np.clip(a,0,255).astype('uint8')); im.save(f'public/poze/{nume}.webp',quality=q,method=6)
+    im=Image.fromarray(np.clip(a,0,255).astype('uint8'))
+    # Pentru unelte/animatie.py: imaginea si ce trebuie ca sa proiectam puncte, fara sa salvam nimic
+    if date is not None: date.update(img=im,pos=pos,hit=hit,hm=hm,foc=foc,cam=cam,pit=pit,w=w,h=h,ss=ss,cut=cut,C=C,kd=kd,U=U,S=S); return im
+    im.save(f'public/poze/{nume}.webp',quality=q,method=6)
     import os; print(nume,im.size,os.path.getsize(f'public/poze/{nume}.webp')//1024,'KB','duza la',round(U[0]/w,2),round(U[1]/h,2))
 
-def duza(im,U,S,kd):
-    w,h=im.size; S=float(S); U=(float(U[0]),float(U[1])); st=Image.new('RGBA',im.size,(0,0,0,0)); g=ImageDraw.Draw(st); x,y=U; k=S*kd
+def corp_duza(g,x,y,k):
+    """Duza, blocul de incalzire si radiatorul, desenate pe g (ImageDraw). Varful e in (x,y)."""
     def cil(x0,x1,y0,y1,c,conic=None):          # cilindru cu lumina din stanga-jos (calda) si muchie rece
         a,b=int(x0),int(x1)
         for i in range(a,b):
@@ -164,6 +167,10 @@ def duza(im,U,S,kd):
     g.rectangle([x-k*1.25,0,x+k*1.25,yy],fill=(17,29,23,255))
     while yy>-k: 
         cil(x-k*1.25,x+k*1.25,yy-k*.20,yy,(52,72,62)); yy-=k*.42; n+=1
+
+def duza(im,U,S,kd):
+    w,h=im.size; S=float(S); U=(float(U[0]),float(U[1])); st=Image.new('RGBA',im.size,(0,0,0,0)); g=ImageDraw.Draw(st); x,y=U; k=S*kd
+    corp_duza(g,x,y,k)
     a=np.asarray(st).astype(float); Y=np.linspace(0,1,h)[:,None]; top=np.clip((Y-0.02)/(max(.06,(y-k*4)/h)),0,1)   # se pierde in intuneric spre sus
     a[...,:3]=a[...,:3]*(.12+.88*top[...,None])+np.array([10,19,15])*(.88-.88*top[...,None]); st=Image.fromarray(a.astype('uint8'),'RGBA')
     im=Image.alpha_composite(im,st)

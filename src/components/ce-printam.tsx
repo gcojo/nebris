@@ -46,13 +46,15 @@ export function CePrintam() {
 export function LegaturaLucrari() {
   return (
     <section aria-label="Lucrări" className="deschis bg-background">
-      <a href="/lucrari" className="inchis apare group mx-4 flex flex-col gap-10 rounded-[24px] bg-card px-7 py-12 outline-none focus-visible:ring-2 focus-visible:ring-[#B8641C] focus-visible:ring-offset-4 focus-visible:ring-offset-[#E9E3D5] md:mx-10 md:flex-row md:items-center md:justify-between md:px-16 md:py-20 min-[1700px]:mx-auto min-[1700px]:max-w-[1600px]">
+      <div className="pagina">
+      <a href="/lucrari" className="inchis apare group flex flex-col gap-10 rounded-[24px] bg-card px-7 py-12 outline-none focus-visible:ring-2 focus-visible:ring-[#B8641C] focus-visible:ring-offset-4 focus-visible:ring-offset-[#E9E3D5] md:flex-row md:items-center md:justify-between md:px-16 md:py-20">
         <span>
           <span className="titlu-mare block font-titlu">Lucrări <em>din atelier</em></span>
           <span className="text-intro mt-4 block max-w-[30em] text-muted-foreground">Ce am făcut până acum, adunat pe o pagină separată.</span>
         </span>
         <span aria-hidden className="grid size-18 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-transform duration-500 group-hover:translate-x-2 md:size-24"><ArrowRightIcon className="size-7 md:size-9" strokeWidth={1.5} /></span>
       </a>
+      </div>
     </section>
   )
 }

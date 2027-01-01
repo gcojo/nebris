@@ -110,6 +110,25 @@ test("cu „reduce motion”, nimic nu se mișcă la nesfârșit", async ({ page
   expect(infinite).toBe(0)
   // Fundalul nu are video care pornește singur
   expect(await page.locator("video[autoplay]").count()).toBe(0)
+  // Și muntele nu crește: rămâne imaginea
+  await page.waitForTimeout(2500)
+  expect(await page.locator(".scena canvas, .scena .duze").count()).toBe(0)
+})
+
+test("fundalul viu pornește după încărcare, fără erori", async ({ page }) => {
+  const erori: string[] = []
+  page.on("pageerror", (e) => erori.push(e.message))
+  page.on("console", (m) => m.type() === "error" && erori.push(m.text()))
+  await page.goto("/")
+  const scena = page.locator(".scena")
+  await expect(scena.locator("canvas")).toHaveCount(1, { timeout: 10000 })
+  await expect(scena).toHaveAttribute("data-vizibil", "", { timeout: 5000 })
+  // Duza se mișcă: poziția ei se schimbă în timp
+  const poz = () => page.locator(".duza").getAttribute("style")
+  const a = await poz()
+  await page.waitForTimeout(800)
+  expect(await poz()).not.toBe(a)
+  expect(erori).toEqual([])
 })
 
 test("mesajele de WhatsApp sunt diferite după secțiune", async ({ page }) => {

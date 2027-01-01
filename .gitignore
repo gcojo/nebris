@@ -9,3 +9,4 @@ playwright-report/
 public/poze/gen/
 poze-noi/
 dist-test/
+__pycache__/

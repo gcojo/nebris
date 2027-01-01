@@ -3,8 +3,10 @@
 import "../index.css"
 import { pornesteAntet, pornesteBara, pornesteMeniu } from "./antet"
 import { pornesteForme } from "./forme"
+import { pornesteIntrare } from "./intrare"
 
 pornesteMeniu()
 pornesteAntet()
 pornesteBara()
 pornesteForme()
+pornesteIntrare()
