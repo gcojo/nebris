@@ -1,7 +1,6 @@
 /* Textele care se schimbă cel mai des, într-un singur loc.
    Ce lipsește se scrie LIPSA: apare ca [DE COMPLETAT] în npm run dev
    și este scos din varianta publicată (build-ul te anunță). */
-import { LIPSA } from "@/lib/context"
 
 // Ce printăm. Al treilea text e mesajul de WhatsApp trimis când apeși pe rând.
 export const FELURI = [
@@ -32,7 +31,7 @@ export const CONVERSATIE = [
 export const INTREBARI: { q: string; raspuns?: string; completare?: string }[] = [
   { q: "Din ce material sunt piesele?", raspuns: "PLA sau PETG." },
   { q: "Ce dimensiuni puteți face?", raspuns: "Mărimea o stabilim împreună, pentru fiecare piesă.", completare: "Dimensiunea maximă: 25 × 25 × 25 cm." },
-  { q: "Cât durează o comandă?", completare: LIPSA },
-  { q: "Cum livrați?", completare: LIPSA },
+  { q: "Cât durează o comandă?", raspuns: "Între 3 și 7 zile." },
+  { q: "Cum livrați?", raspuns: "Prin curier sau cu ridicare personală, din București." },
   { q: "Faceți și piese personalizate?", raspuns: "Da. Fiecare piesă se face la comandă. Ne scrii ideea, iar noi îți spunem dacă se poate printa." },
 ]
