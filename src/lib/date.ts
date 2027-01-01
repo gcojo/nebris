@@ -30,11 +30,11 @@ function citeste<T>(fisier: string, cheie: string): T | undefined {
 
 export function incarcaConfig(): Config {
   const c = { nume: "Nebris", domeniu: "", telefon: "", whatsapp: "", email: "", oras: "", firma: "", video: "", ...citeste<Partial<Config>>("config.js", "CONFIG") }
+  // Doar pentru teste: date de probă, fără să atingem config.js
+  if (process.env.NEBRIS_TEST_CONFIG) Object.assign(c, JSON.parse(process.env.NEBRIS_TEST_CONFIG))
   for (const k of Object.keys(c) as (keyof Config)[]) c[k] = String(c[k] ?? "").trim()
   // Domeniul fără „/” la final, ca să putem lipi căile direct
   c.domeniu = c.domeniu.replace(/\/+$/, "")
-  // Variabilă doar pentru teste: verificăm sitemap-ul fără să atingem config.js
-  if (process.env.NEBRIS_DOMENIU) c.domeniu = process.env.NEBRIS_DOMENIU.replace(/\/+$/, "")
   return c
 }
 

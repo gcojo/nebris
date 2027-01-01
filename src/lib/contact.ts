@@ -14,7 +14,9 @@ export type Legatura = { href: string; lipsa: boolean } | null
 function legatura(href: string | null, ce: string): Legatura {
   if (href) return { href, lipsa: false }
   avertizeaza(`Lipsește ${ce} în public/config.js: butoanele și rândurile lui sunt ascunse în varianta publicată.`)
-  return ctx().dev ? { href: "#contact", lipsa: true } : null
+  // În dev, butonul punctat duce la secțiunea de contact (pe paginile care o au)
+  const { dev, pagina } = ctx()
+  return dev ? { href: pagina === "acasa" || pagina === "lucrari" ? "#contact" : "/#contact", lipsa: true } : null
 }
 
 export const numarWhatsApp = () => ctx().config.whatsapp || ctx().config.telefon
