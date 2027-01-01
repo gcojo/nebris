@@ -83,8 +83,21 @@ function deseneaza(c: CanvasRenderingContext2D, RAZE: Float32Array[][], L: numbe
 export function pornesteForme() {
   const zona = document.querySelector<HTMLElement>("[data-forme-zona]")
   const el = document.querySelector<HTMLCanvasElement>("[data-forme-panza]")
-  const c = el?.getContext("2d")
-  if (!zona || !el || !c) return
+  if (!zona || !el) return
+  // Nimic nu se pregătește la încărcarea paginii: abia când secțiunea ajunge la un ecran distanță
+  const aproape = new IntersectionObserver(([x]) => {
+    if (!x.isIntersecting) return
+    aproape.disconnect()
+    // Când procesorul e liber, ca să nu încurce încărcarea paginii
+    const liber = window.requestIdleCallback ?? ((f: () => void) => setTimeout(f, 200))
+    liber(() => initializeaza(zona, el))
+  }, { rootMargin: "50% 0px" })
+  aproape.observe(zona)
+}
+
+function initializeaza(zona: HTMLElement, el: HTMLCanvasElement) {
+  const c = el.getContext("2d")
+  if (!c) return
   const pasi = [...document.querySelectorAll<HTMLElement>(".forme-pasi li")]
   const arataPas = (n: number) => pasi.forEach((li, i) => (i === n ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current")))
   const linistit = matchMedia("(prefers-reduced-motion: reduce)")
@@ -110,7 +123,7 @@ export function pornesteForme() {
   const porneste = () => { if (vazut && !cadru && !linistit.matches && RAZE) cadru = requestAnimationFrame(bucla) }
 
   new ResizeObserver(masoara).observe(el)
-  // Pornim puțin înainte ca secțiunea să intre pe ecran
-  new IntersectionObserver(([x]) => { vazut = x.isIntersecting; porneste() }, { rootMargin: "200px 0px" }).observe(el)
+  // Desenăm doar cât timp pânza e pe ecran (altfel consumă procesorul degeaba)
+  new IntersectionObserver(([x]) => { vazut = x.isIntersecting; porneste() }, { rootMargin: "0px" }).observe(el)
   linistit.addEventListener("change", () => { masoara(); porneste() })
 }

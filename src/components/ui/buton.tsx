@@ -10,7 +10,8 @@ export const stilButon = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-primary/88",
-        sticla: "bg-foreground/14 text-foreground backdrop-blur-md hover:bg-foreground/24",
+        // Fără estompare în spate: pe telefon costă mult la desenare, peste peisajul mare
+        sticla: "bg-foreground/16 text-foreground hover:bg-foreground/26",
         fildes: "bg-foreground text-background hover:bg-foreground/85",
         ghost: "hover:bg-accent hover:text-accent-foreground",
       },

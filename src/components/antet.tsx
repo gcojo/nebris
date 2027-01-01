@@ -63,7 +63,7 @@ export function BaraTelefon() {
   const scrie = whatsapp(pagina === "lucrari" ? MESAJ.lucrari : MESAJ.intrare)
   if (!suna && !scrie) return null
   return (
-    <div id="bara-telefon" className="inchis fixed inset-x-0 bottom-0 z-30 flex gap-3 bg-background/92 px-6 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] backdrop-blur-lg transition-transform duration-500 data-ascunsa:translate-y-full md:hidden *:flex-1">
+    <div id="bara-telefon" className="inchis fixed inset-x-0 bottom-0 z-30 flex gap-3 bg-background/96 px-6 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] transition-transform duration-500 data-ascunsa:translate-y-full md:hidden *:flex-1">
       <ButonContact legatura={suna} variant="sticla">Sună</ButonContact>
       <ButonContact legatura={scrie} variant="default">WhatsApp</ButonContact>
     </div>
