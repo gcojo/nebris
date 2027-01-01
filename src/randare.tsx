@@ -35,7 +35,7 @@ export const PAGINI: Record<Pagina, { fisier: string; meta: Meta }> = {
 function Continut({ pagina }: { pagina: Pagina }) {
   switch (pagina) {
     case "acasa":
-      return <><Intrare /><Forme /><CePrintam /><LegaturaLucrari /><CumComanzi /><Intrebari /><Contact /></>
+      return <><Intrare /><Forme /><CePrintam /><LegaturaLucrari /><CumComanzi /><Intrebari /><div aria-hidden className="spre-inchis h-[46vh]" /><Contact /></>
     case "lucrari":
       return <><Lucrari /><Trofeu /><Contact /></>
     case "confidentialitate":
