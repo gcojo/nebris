@@ -1,0 +1,15 @@
+POZE PENTRU SITE
+
+Câte:      câte una pentru fiecare piesă, apoi două sau trei din atelier.
+Format:    pe verticală, 4:5, cel puțin 1600 x 2000 px. JPG din telefon e bun.
+Fundal:    închis și mat. Lemn, piatră sau un perete verde. Nimic altceva în cadru.
+Lumină:    o singură lampă caldă, din lateral. Fără blitz, fără lumina din tavan.
+Lămpi:     seara, aprinse. Cadrul expus pe abajur, nu pe perete.
+Cranii:    din trei sferturi, la nivelul ochilor, cu lumina dintr-o parte.
+Trofee:    montate, văzute din față, plus o poză de aproape la îmbinare.
+Telefon:   pe trepied sau sprijinit, obiectivul 2x, fără filtre.
+
+Pe site intră WebP, cam 1200 x 1500 px, sub 200 KB.
+Numele fișierului: fără diacritice și fără spații, de exemplu craniu-caprior.webp
+Apoi adaugi un rând în piese.js, iar poza apare pe pagina Lucrări.
+Pune decupata: false pentru o poză obișnuită și true dacă are fundal transparent.

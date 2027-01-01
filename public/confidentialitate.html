@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confidențialitate | Nebris</title>
+<meta name="description" content="Ce date folosește site-ul Nebris. Fără cookie-uri și fără urmărire.">
+<meta name="theme-color" content="#0B1511">
+<link rel="icon" href="./logo/nebris-profil.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/style.css">
+<script src="./config.js"></script>
+</head>
+<body>
+<header class="inchis bg-background"><div class="mx-auto flex h-18 max-w-[1600px] items-center justify-between px-6 md:px-10">
+<a href="./index.html" class="flex min-h-11 items-center"><img src="./logo/nebris-scris-fundal-inchis.svg" alt="Nebris" width="809" height="155" class="h-5.5 w-auto"></a>
+<a href="./index.html" class="py-3 text-base underline-offset-4 hover:underline">Înapoi la site</a>
+</div></header>
+<main class="deschis min-h-screen bg-background">
+<div class="mx-auto max-w-[760px] px-6 py-20 md:py-28">
+<h1 class="titlu-mare">Confidențialitate</h1>
+<p class="text-intro mt-8">Pe scurt: site-ul nu folosește cookie-uri, nu te urmărește și nu are formulare.</p>
+<h2 class="mt-14 text-[34px] leading-tight">Ce date primim</h2>
+<p class="mt-3">Doar ce ne spui tu, când ne suni, ne scrii pe WhatsApp sau pe email: numele, numărul, adresa de livrare și pozele trimise. Le folosim ca să îți răspundem și să facem piesa.</p>
+<h2 class="mt-12 text-[34px] leading-tight">Cât le păstrăm</h2>
+<p class="mt-3">[DE COMPLETAT]</p>
+<h2 class="mt-12 text-[34px] leading-tight">Cine mai vede datele</h2>
+<p class="mt-3">WhatsApp, dacă ne scrii acolo, după regulile lui. Curierul, pentru livrare. Serviciul care găzduiește site-ul poate păstra pentru scurt timp date tehnice, cum ar fi adresa IP: [DE COMPLETAT].</p>
+<h2 class="mt-12 text-[34px] leading-tight">Drepturile tale</h2>
+<p class="mt-3">Poți cere oricând să vezi datele tale, să le corectăm sau să le ștergem. Poți depune și o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal.</p>
+<h2 class="mt-12 text-[34px] leading-tight">Cine răspunde de date</h2>
+<p class="mt-3"><span id="firma">Nebris, [DE COMPLETAT]</span><br>Email: <span id="email">[DE COMPLETAT]</span></p>
+</div>
+</main>
+<script>
+var c = window.CONFIG || {};
+if (c.firma) document.getElementById("firma").textContent = c.firma;
+if (c.email) document.getElementById("email").textContent = c.email;
+</script>
+</body>
+</html>

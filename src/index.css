@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@source "../public/confidentialitate.html";
+
+/* Fonturi locale. Partea „romana” aduce ă, ș, ț. */
+@font-face{font-family:"Cormorant Garamond";src:url("./fonturi/CormorantGaramond-latin.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Cormorant Garamond";src:url("./fonturi/CormorantGaramond-romana.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;src:url("./fonturi/CormorantGaramond-latin-italic.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;src:url("./fonturi/CormorantGaramond-romana-italic.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+@font-face{font-family:"Jost";src:url("./fonturi/Jost-latin.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:"Jost";src:url("./fonturi/Jost-romana.woff2") format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-017F,U+0218-021B}
+
+/* Culorile Nebris, pe numele folosite de shadcn/ui */
+:root{
+  --radius:4px;
+  --background:#0B1511; --foreground:#E9E3D5;
+  --card:#13231D; --card-foreground:#E9E3D5;
+  --popover:#13231D; --popover-foreground:#E9E3D5;
+  --primary:#FFC57A; --primary-foreground:#13231D;
+  --secondary:#1A2E26; --secondary-foreground:#E9E3D5;
+  --muted:#13231D; --muted-foreground:#A9B9B0;
+  --accent:#1A2E26; --accent-foreground:#E9E3D5;
+  --destructive:#B8641C;
+  --border:#2E483D; --input:#7F978B; --ring:#FFC57A;
+}
+/* Secțiunile deschise: aceleași nume, culorile întoarse */
+.deschis{
+  --background:#E9E3D5; --foreground:#13231D;
+  --card:#F2EEE4; --card-foreground:#13231D;
+  --primary:#13231D; --primary-foreground:#E9E3D5;
+  --muted-foreground:#3B5247; --accent:#DED8C8; --accent-foreground:#13231D;
+  --border:#C5C3B4; --input:#3B5247; --ring:#B8641C;
+}
+.inchis{
+  --background:#0B1511; --foreground:#E9E3D5;
+  --card:#13231D; --card-foreground:#E9E3D5;
+  --primary:#FFC57A; --primary-foreground:#13231D;
+  --muted-foreground:#A9B9B0; --accent:#1A2E26; --accent-foreground:#E9E3D5;
+  --border:#2E483D; --input:#7F978B; --ring:#FFC57A;
+}
+.deschis,.inchis{color:var(--foreground)}
+@theme inline{
+  --color-background:var(--background); --color-foreground:var(--foreground);
+  --color-card:var(--card); --color-card-foreground:var(--card-foreground);
+  --color-popover:var(--popover); --color-popover-foreground:var(--popover-foreground);
+  --color-primary:var(--primary); --color-primary-foreground:var(--primary-foreground);
+  --color-secondary:var(--secondary); --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:var(--muted); --color-muted-foreground:var(--muted-foreground);
+  --color-accent:var(--accent); --color-accent-foreground:var(--accent-foreground);
+  --color-destructive:var(--destructive); --color-border:var(--border); --color-input:var(--input); --color-ring:var(--ring);
+  --radius-sm:2px; --radius-md:2px; --radius-lg:4px; --radius-xl:4px;
+  --font-sans:"Jost","Century Gothic",system-ui,sans-serif;
+  --font-titlu:"Cormorant Garamond",Garamond,Georgia,serif;
+}
+@layer base{
+  *{border-color:var(--border)}
+  html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+  body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--font-titlu);font-weight:400;text-wrap:balance}
+  p{text-wrap:pretty}
+}
+@utility pagina{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(24px,5vw,80px)}
+@utility titlu-mare{font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.015em}
+@utility text-intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+
+
+/* ---- Peisajul din prima secțiune ---- */
+.peisaj img{width:100%;height:100%;object-fit:cover;object-position:30% 40%}
+@media (min-width:600px) and (max-width:1023px) and (orientation:portrait){.peisaj img{object-position:50% 78%}}
+.peisaj::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to bottom,rgba(11,21,17,.42) 0,rgba(11,21,17,.12) 18%,transparent 34%,transparent 52%,rgba(11,21,17,.55) 76%,#0B1511 97%),
+  radial-gradient(ellipse 58% 42% at 50% 46%,rgba(11,21,17,.50),transparent)}
+@media (prefers-reduced-motion:no-preference){
+  .peisaj img{animation:apropie 7s cubic-bezier(.2,.6,.2,1) both}
+  @keyframes apropie{from{transform:scale(1.09)}to{transform:none}}
+  .cuvant{display:inline-block;animation:rasare 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*90ms + 250ms)}
+  @keyframes rasare{from{opacity:0;transform:translateY(.35em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+  @supports (animation-timeline:view()){
+    .peisaj{animation:coboara linear both;animation-timeline:scroll();animation-range:0 100vh}
+    @keyframes coboara{to{transform:translateY(14%)}}
+    .apare{animation:apare linear both;animation-timeline:view();animation-range:entry 5% entry 75%}
+    @keyframes apare{from{opacity:.001;transform:translateY(36px)}to{opacity:1;transform:none}}
+    .urca{animation:urca linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
+    @keyframes urca{from{transform:translateY(22%)}to{transform:none}}
+  }
+}
+
+/* Același peisaj, mai jos în vale, la contact */
+.ceata::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(to bottom,#0B1511 2%,rgba(11,21,17,.55) 26%,rgba(11,21,17,.28) 50%,rgba(11,21,17,.35) 72%,#0B1511 98%),
+  radial-gradient(ellipse 60% 46% at 50% 48%,rgba(11,21,17,.42),transparent)}
+
+/* ---- Obiecte și lumină ---- */
+.lumina{background:radial-gradient(closest-side,rgba(255,197,122,.20),rgba(255,197,122,.10) 34%,rgba(255,197,122,.03) 66%,transparent)}
+.obiect{filter:drop-shadow(0 34px 38px rgba(0,0,0,.5))}
+.stinge-jos{-webkit-mask-image:linear-gradient(#000 58%,transparent 97%);mask-image:linear-gradient(#000 58%,transparent 97%)}
+.spre-deschis{background:linear-gradient(to bottom,#0B1511 0,#13231D 16%,#3B5247 44%,#A9B9B0 72%,#E9E3D5 100%)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.rand-orice::before{content:"";position:absolute;inset:0 clamp(-28px,-1.6vw,-12px);border-radius:20px;background:var(--card);opacity:0;transition:opacity .4s}
+@media (hover:hover){.rand-orice:hover::before{opacity:1}}
