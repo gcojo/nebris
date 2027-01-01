@@ -12,7 +12,7 @@ const Sectiune = ({ titlu, children }: { titlu: string; children: React.ReactNod
 
 export function Confidentialitate() {
   const { config } = ctx()
-  avertizeaza("Pagina de confidențialitate: lipsesc cât timp păstrați datele și cine găzduiește site-ul (src/components/pagini-simple.tsx).")
+  avertizeaza("Pagina de confidențialitate: lipsesc cât timp păstrați datele și numele celui care răspunde de ele (src/components/pagini-simple.tsx).")
   return (
     <div className="deschis min-h-screen bg-background pt-18">
       <div className="mx-auto max-w-[760px] px-6 py-20 md:py-28">
@@ -20,7 +20,7 @@ export function Confidentialitate() {
         <p className="text-intro mt-8">Pe scurt: site-ul nu folosește cookie-uri, nu te urmărește și nu are formulare.</p>
         <Sectiune titlu="Ce date primim">Doar ce ne spui tu, când ne suni, ne scrii pe WhatsApp sau pe email: numele, numărul, adresa de livrare și pozele trimise. Le folosim ca să îți răspundem și să facem piesa.</Sectiune>
         <Sectiune titlu="Cât le păstrăm">{LIPSA}</Sectiune>
-        <Sectiune titlu="Cine mai vede datele">WhatsApp, dacă ne scrii acolo, după regulile lui. Curierul, pentru livrare. Serviciul care găzduiește site-ul poate păstra pentru scurt timp date tehnice, cum ar fi adresa IP: {LIPSA}.</Sectiune>
+        <Sectiune titlu="Cine mai vede datele">WhatsApp, dacă ne scrii acolo, după regulile lui. Curierul, pentru livrare. Cloudflare, serviciul care găzduiește site-ul, poate păstra pentru scurt timp date tehnice, cum ar fi adresa IP.</Sectiune>
         <Sectiune titlu="Drepturile tale">Poți cere oricând să vezi datele tale, să le corectăm sau să le ștergem. Poți depune și o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal.</Sectiune>
         <h2 className="mt-12 text-[2.125rem] leading-tight">Cine răspunde de date</h2>
         <p className="mt-3">
