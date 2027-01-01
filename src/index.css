@@ -1,6 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-@source "../public/confidentialitate.html";
 
 /* Fonturi locale. Partea „romana” aduce ă, ș, ț. */
 @font-face{font-family:"Cormorant Garamond";src:url("./fonturi/CormorantGaramond-latin.woff2") format("woff2");font-weight:300 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -99,3 +97,21 @@
 
 .rand-orice::before{content:"";position:absolute;inset:0 clamp(-28px,-1.6vw,-12px);border-radius:20px;background:var(--card);opacity:0;transition:opacity .4s}
 @media (hover:hover){.rand-orice:hover::before{opacity:1}}
+
+/* ---- Meniul de pe telefon: <dialog> nativ, intră din dreapta ---- */
+.meniu{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;
+  background:var(--background);color:var(--foreground);flex-direction:column;
+  transform:translateX(100%);transition:transform .45s cubic-bezier(.3,.7,.2,1),overlay .45s allow-discrete,display .45s allow-discrete}
+.meniu[open]{display:flex;transform:none}
+@starting-style{.meniu[open]{transform:translateX(100%)}}
+.meniu::backdrop{background:rgba(11,21,17,.6)}
+@media (prefers-reduced-motion:reduce){.meniu{transition:none}}
+
+/* ---- Întrebări: se deschid lin unde browserul știe ---- */
+:root{interpolate-size:allow-keywords}
+.intrebare::details-content{height:0;overflow:clip;transition:height .4s cubic-bezier(.3,.7,.2,1),content-visibility .4s allow-discrete}
+.intrebare[open]::details-content{height:auto}
+@media (prefers-reduced-motion:reduce){.intrebare::details-content{transition:none}}
+
+/* ---- Doar în npm run dev: butoane fără număr în config.js ---- */
+[data-lipsa]{outline:2px dashed #B8641C;outline-offset:3px}

@@ -1,24 +1,41 @@
+/* Datele site-ului, citite la build (și la fiecare pagină în npm run dev)
+   din public/config.js și public/piese.js. Rulează doar în Node, nu în browser. */
+import fs from "node:fs"
+import path from "node:path"
+import vm from "node:vm"
+
+export type Config = {
+  nume: string
+  domeniu: string
+  telefon: string
+  whatsapp: string
+  email: string
+  oras: string
+  firma: string
+  video: string
+}
 export type Poza = { fisier: string; alt: string; decupata?: boolean }
-type Config = { telefon: string; whatsapp: string; email: string; oras: string; firma: string }
 
-declare global {
-  interface Window { PREVIZUALIZARE?: boolean; CONFIG?: Config; PIESE?: Poza[]; POZE?: Record<string, string> }
+const RADACINA = path.resolve(import.meta.dirname, "../..")
+export const PUBLIC = path.join(RADACINA, "public")
+
+// Fișierele sunt scrise ca „window.CONFIG = {...}”. Le rulăm separat, într-un obiect gol.
+function citeste<T>(fisier: string, cheie: string): T | undefined {
+  const cale = path.join(PUBLIC, fisier)
+  if (!fs.existsSync(cale)) return undefined
+  const fereastra: Record<string, unknown> = {}
+  vm.runInNewContext(fs.readFileSync(cale, "utf8"), { window: fereastra }, { filename: cale })
+  return fereastra[cheie] as T | undefined
 }
 
-export const CONFIG: Config = { telefon: "", whatsapp: "", email: "", oras: "", firma: "", ...window.CONFIG }
-export const PIESE: Poza[] = window.PIESE ?? []
-/* Ce pagină desenăm: cea principală sau „Lucrări” (lucrari.html) */
-export type Pagina = "acasa" | "lucrari"
-export const PAGINA: Pagina = document.body.dataset.pagina === "lucrari" ? "lucrari" : "acasa"
-export const LIPSA = "[DE COMPLETAT]"
-
-// 07xx xxx xxx devine 407xxxxxxxx, forma cerută de WhatsApp
-const cifre = (nr: string) => {
-  const c = nr.replace(/\D/g, "").replace(/^00/, "")
-  return c.startsWith("0") ? "4" + c : c
+export function incarcaConfig(): Config {
+  const c = { nume: "Nebris", domeniu: "", telefon: "", whatsapp: "", email: "", oras: "", firma: "", video: "", ...citeste<Partial<Config>>("config.js", "CONFIG") }
+  for (const k of Object.keys(c) as (keyof Config)[]) c[k] = String(c[k] ?? "").trim()
+  // Domeniul fără „/” la final, ca să putem lipi căile direct
+  c.domeniu = c.domeniu.replace(/\/+$/, "")
+  // Variabilă doar pentru teste: verificăm sitemap-ul fără să atingem config.js
+  if (process.env.NEBRIS_DOMENIU) c.domeniu = process.env.NEBRIS_DOMENIU.replace(/\/+$/, "")
+  return c
 }
-export const linkTelefon = CONFIG.telefon ? `tel:+${cifre(CONFIG.telefon)}` : "#contact"
-// Fără număr, WhatsApp se deschide cu mesajul scris și te lasă să alegi destinatarul.
-export const linkWhatsApp = (mesaj = "Bună ziua. Aș vrea o piesă la comandă.") =>
-  `https://wa.me/${cifre(CONFIG.whatsapp || CONFIG.telefon)}?text=${encodeURIComponent(mesaj)}`
-export const poza = (fisier: string) => window.POZE?.[fisier] ?? `./poze/${fisier}`
+
+export const incarcaPiese = (): Poza[] => (citeste<Poza[]>("piese.js", "PIESE") ?? []).filter((p) => p && p.fisier)

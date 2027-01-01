@@ -1,4 +1,5 @@
-import { poza } from "@/lib/date"
+/* Trofeul, în trei imagini: coarnele singure, piesa pe imprimantă, piesa la locul ei */
+const poza = (f: string) => `/poze/${f}`
 
 const strat = "absolute inset-0 size-full object-contain"
 const Coarne = ({ cuPiesa }: { cuPiesa?: boolean }) => (

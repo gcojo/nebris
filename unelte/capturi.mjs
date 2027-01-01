@@ -6,22 +6,22 @@ import fs from "node:fs"
 const folder = process.argv[2] ?? "capturi/acum"
 const baza = process.argv[3] ?? "http://localhost:4173"
 const LATIMI = [[375, 812], [768, 1024], [1440, 900], [1920, 1080], [844, 390]]
-const PAGINI = ["index.html", "lucrari.html"]
+const PAGINI = [["index", "/"], ["lucrari", "/lucrari"]]
 fs.mkdirSync(folder, { recursive: true })
 
 const b = await chromium.launch()
 const raport = []
 for (const [w, h] of LATIMI) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, reducedMotion: "no-preference" })
-  for (const p of PAGINI) {
+  for (const [numeP, p] of PAGINI) {
     const pg = await ctx.newPage()
     const erori = []
     pg.on("pageerror", (e) => erori.push(e.message))
     pg.on("console", (m) => m.type() === "error" && erori.push(m.text()))
     pg.on("requestfailed", (r) => erori.push("cerere eșuată: " + r.url()))
-    await pg.goto(`${baza}/${p}`, { waitUntil: "networkidle" })
+    await pg.goto(`${baza}${p}`, { waitUntil: "networkidle" })
     await pg.waitForTimeout(1500)
-    const nume = `${p.replace(".html", "")}-${w}x${h}`
+    const nume = `${numeP}-${w}x${h}`
     await pg.screenshot({ path: `${folder}/${nume}-sus.png` })
     // Derulăm încet până jos, ca animațiile legate de derulare să ajungă la capăt
     const inalt = await pg.evaluate(() => document.documentElement.scrollHeight)
