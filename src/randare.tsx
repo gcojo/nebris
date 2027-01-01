@@ -10,7 +10,7 @@ import { Confidentialitate, Negasit } from "@/components/pagini-simple"
 import { Contact, CumComanzi, Intrebari } from "@/components/restul"
 import { Trofeu } from "@/components/trofeu"
 import { type Pagina, seteazaContext } from "@/lib/context"
-import { incarcaConfig, incarcaPiese } from "@/lib/date"
+import { incarcaConfig, incarcaManifest, incarcaPiese } from "@/lib/date"
 
 // Fișierul scris pentru fiecare pagină și adresa ei publică
 export const PAGINI: Record<Pagina, { fisier: string; meta: Meta }> = {
@@ -47,7 +47,7 @@ function Continut({ pagina }: { pagina: Pagina }) {
 
 export function randeaza(pagina: Pagina, resurse: Resurse, dev: boolean) {
   const avertizari = new Set<string>()
-  seteazaContext({ pagina, dev, config: incarcaConfig(), piese: incarcaPiese(), avertizari })
+  seteazaContext({ pagina, dev, config: incarcaConfig(), piese: incarcaPiese(), imagini: incarcaManifest(), avertizari })
   const simpla = pagina === "confidentialitate" || pagina === "negasit"
   const html = "<!doctype html>" + renderToStaticMarkup(
     <Document meta={PAGINI[pagina].meta} resurse={resurse} faraContact={simpla}><Continut pagina={pagina} /></Document>,

@@ -1,4 +1,5 @@
 /* Cum comanzi, întrebări, contact și subsol. */
+import { Imagine } from "@/components/ui/imagine"
 import { PlusIcon } from "lucide-react"
 import { ButonContact } from "@/components/ui/buton"
 import { adresa, MENIU } from "@/components/antet"
@@ -85,7 +86,7 @@ export function Contact() {
   const suna = telefon()
   return (
     <section id="contact" aria-labelledby="titlu-contact" className="inchis relative isolate overflow-hidden bg-background">
-      <div aria-hidden className="ceata absolute inset-0 -z-10"><img src="/poze/relief-contact.webp" alt="" loading="lazy" decoding="async" width={2400} height={1500} className="size-full object-cover" /></div>
+      <div aria-hidden className="ceata absolute inset-0 -z-10"><Imagine fisier="relief-contact.webp" sizes="100vw" className="size-full object-cover" /></div>
       <div className="pagina apare relative z-10 flex flex-col items-center pt-32 pb-40 text-center md:pt-52 md:pb-64">
         <h2 id="titlu-contact" className="text-[clamp(54px,7.2vw,116px)] leading-[0.96] font-light tracking-[-0.02em]">Spune-ne <em>ce ai în minte</em></h2>
         <p className="text-intro mt-6 max-w-[28em]">{suna || scrie ? "Ne suni sau ne scrii. O poză și câteva cuvinte ajung." : "O poză și câteva cuvinte ajung."}</p>

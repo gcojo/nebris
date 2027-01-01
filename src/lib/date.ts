@@ -39,3 +39,11 @@ export function incarcaConfig(): Config {
 }
 
 export const incarcaPiese = (): Poza[] => (citeste<Poza[]>("piese.js", "PIESE") ?? []).filter((p) => p && p.fisier)
+
+/* Mărimile fiecărei imagini, scrise de unelte/imagini.ts în public/poze/gen/imagini.json */
+export type InfoImagine = { latime: number; inaltime: number; latimi: number[]; alfa: boolean }
+export type Manifest = Record<string, InfoImagine>
+export function incarcaManifest(): Manifest {
+  const cale = path.join(PUBLIC, "poze/gen/imagini.json")
+  return fs.existsSync(cale) ? JSON.parse(fs.readFileSync(cale, "utf8")) : {}
+}

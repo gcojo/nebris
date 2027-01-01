@@ -1,4 +1,5 @@
 /* Paginile mici: confidențialitate și „pagina nu există”. */
+import { Imagine } from "@/components/ui/imagine"
 import { Buton } from "@/components/ui/buton"
 import { avertizeaza, ctx, LIPSA } from "@/lib/context"
 
@@ -34,7 +35,7 @@ export function Confidentialitate() {
 export function Negasit() {
   return (
     <section className="inchis relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-background px-6 pt-28 pb-20 text-center">
-      <div aria-hidden className="ceata absolute inset-0 -z-10"><img src="/poze/relief-contact.webp" alt="" width={2400} height={1500} className="size-full object-cover" /></div>
+      <div aria-hidden className="ceata absolute inset-0 -z-10"><Imagine fisier="relief-contact.webp" sizes="100vw" className="size-full object-cover" /></div>
       <h1 className="text-[clamp(48px,7vw,104px)] leading-[0.96] font-light tracking-[-0.02em]">Pagina asta <em>nu există</em></h1>
       <p className="text-intro mt-6 max-w-[26em]">Poate adresa s-a schimbat sau are o greșeală. Restul site-ului e aici.</p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">

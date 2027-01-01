@@ -6,6 +6,8 @@ import fs from "node:fs"
 import path from "node:path"
 import { type Plugin, type ViteDevServer, runnerImport } from "vite"
 import type { Pagina } from "../src/lib/context"
+import { incarcaPiese } from "../src/lib/date.ts"
+import { pregatesteImagini } from "./imagini.ts"
 
 type Modul = typeof import("../src/randare")
 
@@ -35,6 +37,8 @@ export function pagini(): Plugin {
   async function serveste(server: ViteDevServer, url: string): Promise<string | null> {
     const pagina = ADRESE[url]
     if (!pagina) return null
+    // Variantele imaginilor: făcute o dată, apoi doar verificate
+    await pregatesteImagini(radacina, incarcaPiese().map((p) => p.fisier))
     const m = (await server.ssrLoadModule("/src/randare.tsx")) as Modul
     const { html, avertizari } = m.randeaza(pagina, { css: "", js: "/src/client/main.ts", fonturi: [] }, true)
     if (!avertizatDev) { afiseazaAvertizari(avertizari); avertizatDev = true }
@@ -44,6 +48,12 @@ export function pagini(): Plugin {
   return {
     name: "nebris-pagini",
     configResolved(c) { radacina = c.root; iesire = path.resolve(c.root, c.build.outDir) },
+
+    // La build: imaginile se fac la început, înainte ca folderul public să fie copiat în dist
+    async buildStart() {
+      if (this.environment && this.environment.name !== "client") return
+      await pregatesteImagini(radacina, incarcaPiese().map((p) => p.fisier))
+    },
 
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {

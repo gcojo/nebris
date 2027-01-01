@@ -115,3 +115,12 @@
 
 /* ---- Doar în npm run dev: butoane fără număr în config.js ---- */
 [data-lipsa]{outline:2px dashed #B8641C;outline-offset:3px}
+
+/* ---- Galeria de la Lucrări: rânduri egale, fiecare poză cu proporțiile ei (--r = lățime/înălțime) ---- */
+.galerie{--h:clamp(240px,26vw,440px);display:flex;flex-wrap:wrap;gap:16px}
+.galerie>li{aspect-ratio:var(--r);flex:var(--r) 1 calc(var(--r) * var(--h));min-width:0}
+/* Cu multe poze, ultimul rând nu se mai întinde până la capăt, ca să nu iasă poze uriașe */
+.galerie-multe{--h:clamp(170px,14vw,260px)}
+.galerie-multe::after{content:"";flex:5 1 0}
+@media (min-width:1024px){.galerie{gap:24px}}
+@media (max-width:639px){.galerie>li{flex-basis:100%}.galerie-multe::after{display:none}}
