@@ -12,8 +12,8 @@ export function Intrare() {
   return (
     <section id="sus" aria-labelledby="titlu-principal" className="intrare inchis relative isolate flex min-h-[max(100svh,640px)] flex-col overflow-hidden bg-background">
       <Peisaj />
-      <div className="pagina flex flex-1 flex-col items-center justify-center pt-28 pb-10 text-center">
-        <h1 id="titlu-principal" className="text-[clamp(40px,17px+6.4vw,112px)] leading-[0.98] font-light tracking-[-0.02em]">
+      <div className="intrare-centru pagina flex flex-1 flex-col items-center justify-center pt-28 pb-10 text-center">
+        <h1 id="titlu-principal" className="text-[clamp(2.5rem,1.0625rem+6.4vw,7rem)] leading-[0.98] font-light tracking-[-0.02em]">
           <Cuvinte text="Tu ai ideea," /><br /><em><Cuvinte text="noi o printăm" de={3} /></em>
         </h1>
         <p className="text-intro mt-7 max-w-[24em]">Atelier de printare 3D la comandă. Ne scrii ce îți trebuie, stabilim dimensiunea, apoi facem piesa.</p>
@@ -22,9 +22,9 @@ export function Intrare() {
           <Buton href="/lucrari" size="lg" variant="sticla">Vezi lucrări</Buton>
         </div>
       </div>
-      <div className="pagina hidden pb-14 md:block">
+      <div className="intrare-exemple pagina hidden pb-14 md:block">
         <p className="text-center text-base text-muted-foreground">Printăm, de exemplu</p>
-        <ul className="mt-5 flex flex-wrap justify-center gap-x-14 gap-y-2 font-titlu text-2xl lg:justify-between lg:px-10">
+        <ul className="mt-5 flex flex-wrap justify-center gap-x-8 gap-y-2 font-titlu text-2xl lg:justify-between lg:gap-x-14 lg:px-10">
           {["Piese de schimb", "Prototipuri", "Decorațiuni", "Machete", "Cadouri"].map((p) => <li key={p}>{p}</li>)}
         </ul>
       </div>

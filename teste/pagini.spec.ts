@@ -38,6 +38,21 @@ for (const [nume, cale] of PAGINI) {
       })
     }
 
+    // Textul mărit de două ori din setările browserului (fără zoom pe pagină)
+    for (const [w, h] of [[375, 812], [1280, 800]] as const) {
+      test(`${w}×${h}, text mărit la 200%: nimic nu iese din pagină`, async ({ page }) => {
+        await page.setViewportSize({ width: w, height: h })
+        await page.goto(cale)
+        await page.addStyleTag({ content: "html{font-size:200%!important}" })
+        const r = await page.evaluate(() => ({
+          doc: document.documentElement.scrollWidth, fer: document.documentElement.clientWidth,
+          titlu: parseFloat(getComputedStyle(document.querySelector("h1")!).fontSize),
+        }))
+        expect(r.doc, "derulare pe orizontală").toBeLessThanOrEqual(r.fer)
+        expect(r.titlu, "titlul crește odată cu textul").toBeGreaterThanOrEqual(w < 600 ? 70 : 60)
+      })
+    }
+
     test("are titlu, descriere, limba română și un singur h1", async ({ page }) => {
       await page.goto(cale)
       await expect(page.locator("html")).toHaveAttribute("lang", "ro")

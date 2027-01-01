@@ -5,7 +5,7 @@ import { avertizeaza, ctx, LIPSA } from "@/lib/context"
 
 const Sectiune = ({ titlu, children }: { titlu: string; children: React.ReactNode }) => (
   <>
-    <h2 className="mt-12 text-[34px] leading-tight">{titlu}</h2>
+    <h2 className="mt-12 text-[2.125rem] leading-tight">{titlu}</h2>
     <p className="mt-3">{children}</p>
   </>
 )
@@ -22,7 +22,7 @@ export function Confidentialitate() {
         <Sectiune titlu="Cât le păstrăm">{LIPSA}</Sectiune>
         <Sectiune titlu="Cine mai vede datele">WhatsApp, dacă ne scrii acolo, după regulile lui. Curierul, pentru livrare. Serviciul care găzduiește site-ul poate păstra pentru scurt timp date tehnice, cum ar fi adresa IP: {LIPSA}.</Sectiune>
         <Sectiune titlu="Drepturile tale">Poți cere oricând să vezi datele tale, să le corectăm sau să le ștergem. Poți depune și o plângere la Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal.</Sectiune>
-        <h2 className="mt-12 text-[34px] leading-tight">Cine răspunde de date</h2>
+        <h2 className="mt-12 text-[2.125rem] leading-tight">Cine răspunde de date</h2>
         <p className="mt-3">
           {config.firma || `${config.nume}, ${LIPSA}`}
           <br />Email: {config.email ? <a href={`mailto:${config.email}`} className="underline underline-offset-4">{config.email}</a> : LIPSA}
@@ -36,7 +36,7 @@ export function Negasit() {
   return (
     <section className="inchis relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden bg-background px-6 pt-28 pb-20 text-center">
       <div aria-hidden className="ceata absolute inset-0 -z-10"><Imagine fisier="relief-contact.webp" sizes="100vw" className="size-full object-cover" /></div>
-      <h1 className="text-[clamp(48px,7vw,104px)] leading-[0.96] font-light tracking-[-0.02em]">Pagina asta <em>nu există</em></h1>
+      <h1 className="text-[clamp(3rem,7vw,6.5rem)] leading-[0.96] font-light tracking-[-0.02em]">Pagina asta <em>nu există</em></h1>
       <p className="text-intro mt-6 max-w-[26em]">Poate adresa s-a schimbat sau are o greșeală. Restul site-ului e aici.</p>
       <div className="mt-9 flex flex-wrap justify-center gap-3">
         <Buton href="/" size="lg">Pagina principală</Buton>

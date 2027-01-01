@@ -13,7 +13,7 @@ export function Lucrari() {
     <section id="sus" aria-labelledby="titlu-lucrari" className="inchis bg-background">
       <div className="mx-auto max-w-[1600px] px-4 pt-36 pb-20 md:px-10 md:pt-48 md:pb-28">
         <div className="flex flex-col items-center text-center">
-          <h1 id="titlu-lucrari" className="text-[clamp(60px,8.4vw,136px)] leading-[0.92] font-light tracking-[-0.02em]">Lucrări</h1>
+          <h1 id="titlu-lucrari" className="text-[clamp(3.75rem,8.4vw,8.5rem)] leading-[0.92] font-light tracking-[-0.02em]">Lucrări</h1>
           <p className="text-intro mt-6 max-w-[30em] text-muted-foreground">Lucruri din atelier, ca să vezi cum arată. Nu e un catalog. Dacă vrei altceva, ne scrii.</p>
         </div>
         <ul className={cn("galerie mt-14 md:mt-20", piese.length > 3 && "galerie-multe")}>

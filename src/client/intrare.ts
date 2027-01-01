@@ -23,6 +23,7 @@ const STRAT_MS = 7000 // cât durează un strat
 const PARCARE_MS = 2600 // duza merge la locul ei, la final
 const ODIHNA_MS = 9000 // cât stă muntele terminat, înainte de o nouă printare
 const RELUARE_MS = 3000 // trecerea lină de la muntele gata la primul strat
+const CAPAT = 9 // cât din duză rămâne vizibil când ascundem radiatorul, în unități k
 const AUR = [1, 0.773, 0.478] // #FFC57A
 
 // uv: (0,0) în colțul de sus-stânga, ca rândurile din imagine
@@ -164,30 +165,38 @@ async function construieste(scena: HTMLElement, nume: "mare" | "tel") {
   const lumina = document.createElement("i")
   const [ax, ay] = d.duza.ancora
   img.style.transform = `translate(${-ax}px,${-ay}px)`
-  img.style.setProperty("--sus", `${ay - 9 * d.duza.k}px`); img.style.setProperty("--jos", `${ay - 5 * d.duza.k}px`)
+  img.style.setProperty("--sus", `${ay - CAPAT * d.duza.k}px`); img.style.setProperty("--jos", `${ay - 5 * d.duza.k}px`)
   Object.assign(lumina.style, { width: `${d.duza.k * 2.2}px`, height: `${d.duza.k * 2.2}px`, left: `${-d.duza.k * 1.1}px`, top: `${-d.duza.k * 1.1}px` })
   duza.append(img, lumina); duze.append(duza)
   scena.append(panza, duze)
 
-  /* Duza nu trebuie să treacă prin dreptul textului. Pe ecranele late, tăiem fiecare traseu
-     la partea din dreapta textului. Dacă ar rămâne prea puțin din el (telefon, tabletă),
-     păstrăm traseul întreg și ascundem partea de sus a radiatorului: se văd doar blocul
-     încălzit și vârful. */
-  const text = [...document.querySelectorAll("#sus h1, #sus h1 ~ p")]
+  /* Duza nu trebuie să treacă peste text.
+     1. Pe ecranele late: radiatorul întreg, pe bucata din fiecare traseu unde nu atinge
+        textul, dacă din fiecare strat rămâne cel puțin un sfert.
+     2. Altfel: ascundem partea de sus a radiatorului și folosim, la fiecare strat, bucata
+        unde blocul încălzit și vârful nu ating textul. */
+  const text = [...document.querySelectorAll("#sus h1, #sus h1 ~ p, #intrare-actiuni")]
   let trasee = d.trasee, L = 0, H = 0
   const masoara = () => {
     L = scena.clientWidth; H = scena.clientHeight
     // poziția fără transform (animația de apropiere o mărește puțin la început)
-    const stanga = (scena.offsetParent?.getBoundingClientRect().left ?? 0) + scena.offsetLeft
-    // Range măsoară textul propriu-zis, nu tot rândul blocului
-    const dreapta = Math.max(...text.map((t) => { const g = document.createRange(); g.selectNodeContents(t); return g.getBoundingClientRect().right }))
-    const limita = dreapta - stanga + 16
+    const p = scena.offsetParent?.getBoundingClientRect()
+    const x0 = (p?.left ?? 0) + scena.offsetLeft, y0 = (p?.top ?? 0) + scena.offsetTop
+    // Range măsoară textul propriu-zis, nu tot rândul blocului; 16 px loc liber în jur
+    const cutii = text.map((t) => { const g = document.createRange(); g.selectNodeContents(t); const r = g.getBoundingClientRect(); return [r.left - x0 - 16, r.top - y0 - 16, r.right - x0 + 16, r.bottom - y0 + 16] })
     // radiatorul are 1,8 k de o parte și de alta a vârfului
-    const liber = ([u, , k]: Punct) => u * L - 1.8 * k * H > limita
-    const taiate = d.trasee.map((tr) => celMaiLungSir(tr, liber))
-    const destul = taiate.every((t, i) => t.length >= Math.max(4, d.trasee[i].length * 0.3))
-    trasee = destul ? taiate : d.trasee
-    duze.toggleAttribute("data-scurta", !destul)
+    const liber = (inalt: number) => ([u, v, k]: Punct) => {
+      const x = u * L, y = v * H, j = 1.8 * k * H, sus = inalt ? y - inalt * k * H : -1e9
+      return !cutii.some(([l, t, r, b]) => x + j > l && x - j < r && y + k * H > t && sus < b)
+    }
+    const incearca = (inalt: number) => {
+      const t = d.trasee.map((tr) => celMaiLungSir(tr, liber(inalt)))
+      return t.every((x, i) => x.length >= Math.max(4, d.trasee[i].length / 4)) ? t : null
+    }
+    const intreg = incearca(0)
+    // Altfel: doar capătul duzei, pe bucata liberă a fiecărui strat, oricât de scurtă
+    trasee = intreg ?? d.trasee.map((tr) => { const t = celMaiLungSir(tr, liber(CAPAT)); return t.length >= 2 ? t : tr })
+    duze.toggleAttribute("data-scurta", !intreg)
   }
   const ro = new ResizeObserver(masoara); ro.observe(scena); masoara()
 

@@ -53,13 +53,16 @@
 @layer base{
   *{border-color:var(--border)}
   html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
-  body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);font-size:1.125rem;line-height:1.6;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:var(--font-titlu);font-weight:400;text-wrap:balance}
-  p{text-wrap:pretty}
+  p,li,figcaption{text-wrap:pretty}
+  /* Cu textul mărit mult (200%), coloanele se pot strânge, iar cuvintele lungi se rup în loc să iasă din pagină */
+  .grid>*{min-width:0}
+  h1,h2,h3,p,li{overflow-wrap:break-word}
 }
 @utility pagina{width:100%;max-width:1360px;margin-inline:auto;padding-inline:clamp(24px,5vw,80px)}
-@utility titlu-mare{font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.015em}
-@utility text-intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55}
+@utility titlu-mare{font-size:clamp(2.75rem,5.6vw,5.25rem);line-height:1.02;letter-spacing:-.015em}
+@utility text-intro{font-size:clamp(1.125rem,1.5vw,1.3125rem);line-height:1.55}
 
 
 /* ---- Peisajul din prima secțiune ---- */
@@ -142,3 +145,14 @@
 .galerie-multe::after{content:"";flex:5 1 0}
 @media (min-width:1024px){.galerie{gap:24px}}
 @media (max-width:639px){.galerie>li{flex-basis:100%}.galerie-multe::after{display:none}}
+
+/* Telefon ținut orizontal (ecran jos): titlul, textul și butoanele încap pe primul ecran */
+@media (orientation:landscape) and (max-height:520px){
+  .intrare{min-height:100svh}
+  .intrare-centru{padding-top:76px;padding-bottom:20px}
+  .intrare h1{font-size:clamp(2.25rem,13svh,4rem)}
+  .intrare h1~p{margin-top:12px;font-size:1rem;line-height:1.5}
+  .intrare #intrare-actiuni{margin-top:16px}
+  /* lista de exemple se repetă în secțiunea următoare; aici ar apărea tăiată */
+  .intrare .intrare-exemple{display:none}
+}

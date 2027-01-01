@@ -17,20 +17,20 @@ export function CumComanzi() {
           <ol className="mt-12">
             {PASI.map(([t, d], i) => (
               <li key={t} className="grid grid-cols-[2.6rem_1fr] border-t py-6">
-                <span aria-hidden className="font-titlu text-[28px] leading-[1.15] text-destructive">{i + 1}</span>
-                <div><h3 className="text-[28px] leading-[1.15]">{t}</h3><p className="mt-1.5 text-muted-foreground">{d}</p></div>
+                <span aria-hidden className="font-titlu text-[1.75rem] leading-[1.15] text-destructive">{i + 1}</span>
+                <div><h3 className="text-[1.75rem] leading-[1.15]">{t}</h3><p className="mt-1.5 text-muted-foreground">{d}</p></div>
               </li>
             ))}
           </ol>
         </div>
-        <figure className="inchis apare flex flex-col self-start rounded-[24px] bg-card p-5 md:p-9 lg:sticky lg:top-28">
+        <figure className="inchis apare flex flex-col self-start rounded-[24px] bg-card p-[20px] md:p-[36px] lg:sticky lg:top-28">
           <div className="flex items-center gap-4 border-b pb-5">
             <img src="/logo/nebris-profil.svg" alt="" width={44} height={44} loading="lazy" className="size-11 rounded-full" />
             <p className="leading-tight">Nebris<br /><span className="text-base text-muted-foreground">pe WhatsApp</span></p>
           </div>
           <ul className="flex flex-col gap-3 py-8">
             {CONVERSATIE.map(([tu, m]) => (
-              <li key={m} className={cn("max-w-[82%] rounded-[18px] px-5 py-3.5 leading-snug", tu ? "self-end rounded-br-sm bg-foreground text-background" : "self-start rounded-bl-sm bg-accent")}><span className="sr-only">{tu ? "Tu: " : "Nebris: "}</span>{m}</li>
+              <li key={m} className={cn("max-w-[82%] rounded-[18px] px-[20px] py-[14px] leading-snug text-balance", tu ? "self-end rounded-br-sm bg-foreground text-background" : "self-start rounded-bl-sm bg-accent")}><span className="sr-only">{tu ? "Tu: " : "Nebris: "}</span>{m}</li>
             ))}
           </ul>
           <ButonContact legatura={whatsapp(MESAJ.pasi)} className="w-full">Începe conversația</ButonContact>
@@ -52,7 +52,7 @@ export function Intrebari() {
   if (!lista.length) return null
   return (
     <section id="intrebari" aria-labelledby="titlu-intrebari" className="deschis bg-background">
-      <div className="pagina grid gap-x-16 gap-y-10 pt-4 pb-24 md:pb-36 lg:grid-cols-12">
+      <div className="pagina grid gap-x-[64px] gap-y-10 pt-4 pb-24 md:pb-36 lg:grid-cols-12">
         <h2 id="titlu-intrebari" className="titlu-mare lg:col-span-5">Câteva răspunsuri <em>utile</em></h2>
         <div className="lg:col-span-7">
           {lista.map(({ q, a }, i) => (
@@ -88,7 +88,7 @@ export function Contact() {
     <section id="contact" aria-labelledby="titlu-contact" className="inchis relative isolate overflow-hidden bg-background">
       <div aria-hidden className="ceata absolute inset-0 -z-10"><Imagine fisier="relief-contact.webp" sizes="100vw" className="size-full object-cover" /></div>
       <div className="pagina apare relative z-10 flex flex-col items-center pt-32 pb-40 text-center md:pt-52 md:pb-64">
-        <h2 id="titlu-contact" className="text-[clamp(54px,7.2vw,116px)] leading-[0.96] font-light tracking-[-0.02em]">Spune-ne <em>ce ai în minte</em></h2>
+        <h2 id="titlu-contact" className="text-[clamp(3.375rem,7.2vw,7.25rem)] leading-[0.96] font-light tracking-[-0.02em]">Spune-ne <em>ce ai în minte</em></h2>
         <p className="text-intro mt-6 max-w-[28em]">{suna || scrie ? "Ne suni sau ne scrii. O poză și câteva cuvinte ajung." : "O poză și câteva cuvinte ajung."}</p>
         {(suna || scrie) && (
           <div className="mt-9 flex flex-wrap justify-center gap-3">

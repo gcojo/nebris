@@ -31,7 +31,7 @@ export function Trofeu() {
                 <div aria-hidden className="lumina absolute -inset-[12%]" />
                 {imagine}
               </div>
-              <p className="grid grid-cols-[1.8rem_1fr] px-2 pt-5"><span aria-hidden className="font-titlu text-[26px] leading-[1.1] text-primary">{i + 1}</span>{text}</p>
+              <p className="grid grid-cols-[1.8rem_1fr] px-2 pt-5 text-balance"><span aria-hidden className="font-titlu text-[1.625rem] leading-[1.1] text-primary">{i + 1}</span>{text}</p>
             </li>
           ))}
         </ol>

@@ -7,7 +7,7 @@ import { MESAJ, whatsapp } from "@/lib/contact"
 export function CePrintam() {
   return (
     <section id="ce-printam" aria-labelledby="titlu-feluri" className="deschis bg-background">
-      <div className="pagina grid gap-x-16 gap-y-12 pt-10 pb-24 md:pb-32 lg:grid-cols-12">
+      <div className="pagina grid gap-x-[64px] gap-y-12 pt-10 pb-24 md:pb-32 lg:grid-cols-12">
         <div className="apare self-start lg:sticky lg:top-32 lg:col-span-5">
           <h2 id="titlu-feluri" className="titlu-mare">Printăm <em>aproape orice</em></h2>
           <p className="text-intro mt-6 max-w-[26em] text-muted-foreground">Lista e doar un început. Dacă ce ai în minte nu e aici, ne scrii și îți spunem dacă se poate.</p>
@@ -19,7 +19,7 @@ export function CePrintam() {
             const l = whatsapp(mesaj)
             const continut = (
               <>
-                <h3 className="text-[clamp(32px,3.4vw,50px)] leading-[1.05] tracking-[-0.01em]">{t}</h3>
+                <h3 className="text-[clamp(2rem,3.4vw,3.125rem)] leading-[1.05] tracking-[-0.01em]">{t}</h3>
                 <p className="mt-2 max-w-[34em] text-muted-foreground">{d}</p>
               </>
             )
